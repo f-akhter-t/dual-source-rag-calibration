@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the paper."
+title: "Confidence Calibration in Dual-Source Retrieval-Augmented Biomedical Question Answering"
+type: dataset
+authors:
+  - family-names: Talukder
+    given-names: Riktika
+  - family-names: Talukder
+    given-names: Farhana Akhter
+  - family-names: Mukti
+    given-names: Zinia Sultana
+repository-code: "https://github.com/f-akhter-t/dual-source-rag-calibration"

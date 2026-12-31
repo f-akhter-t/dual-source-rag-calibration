@@ -1,0 +1,26 @@
+{
+ "n_questions": 50,
+ "weighted_kappa": 0.9493243243243243,
+ "mean": {
+  "retrieved": 0.63,
+  "random": 0.0
+ },
+ "share_relevant_mean_ge_1": {
+  "retrieved": 0.52,
+  "random": 0.0
+ },
+ "share_both_raters_2": {
+  "retrieved": 0.08,
+  "random": 0.0
+ },
+ "relevant_share_diff": 0.52,
+ "relevant_share_diff_ci95": [
+  0.38,
+  0.66
+ ],
+ "retrieved_minus_random": 0.63,
+ "ci95": [
+  0.46975000000000006,
+  0.8
+ ]
+}

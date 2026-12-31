@@ -1,0 +1,9 @@
+# versions fixed for the model runs
+transformers==4.46.3
+accelerate==1.1.1
+bitsandbytes
+torch
+# analysis
+numpy
+scipy
+scikit-learn
