@@ -65,10 +65,6 @@ The notebook reads stored model outputs that contain these texts, so the outputs
 - Decoding: greedy, at most 220 new tokens
 - Hardware: one NVIDIA T4
 
-## Use of AI tools
-
-Claude (Anthropic) was used to write analysis and plotting code, to prepare Fig. 1 and to help write this README. The paper's acknowledgment states its use there. The authors reviewed all content and take full responsibility for it.
-
 ## Citation
 
 See `CITATION.cff`, or use "Cite this repository" on the GitHub page.
