@@ -30,12 +30,23 @@ Recalibrated expected calibration error did not change detectably in any of the 
 | Path | What it holds |
 |---|---|
 | `data/rev_release_ids.csv` | 3,741 rows: split, question ID, PubMed ID of the retrieved abstract, PMC-Patients ID of the retrieved case |
+| `data/per_question_outputs.csv` | 29,928 rows: model, split, condition, question ID, predicted answer, whether it was correct, and the generation, verification and pipeline confidence |
 | `prompts/prompts.json` | System prompts, user-message layouts for each condition, verifier prompt, source-labelling prompts, model names |
+| `code/reproduce_tables.py` | Recomputes Tables II to IV from the per-question outputs |
 | `code/evaluation.ipynb` | Metrics (exact McNemar test, ten-seed isotonic ECE, AUC, bootstrap intervals) and the additional runs |
 | `results/table2_*.csv` to `table4_*.csv` | Tables II to IV of the paper |
 | `results/rev_*_summary.json` | Summary of each additional run |
 | `figures/` | Figs. 1 to 3 of the paper |
 | `requirements.txt` | Package versions |
+
+## Reproduce the main tables
+
+```
+pip install numpy scipy scikit-learn
+python code/reproduce_tables.py
+```
+
+No GPU is needed. The script recomputes the accuracy, ECE, AUC, confidence intervals and Holm-adjusted p values in Tables II to IV from `data/per_question_outputs.csv` and compares them with the published values. It prints `All values reproduced.` when they match. The majority-class column of Table II is not recomputed.
 
 ## Where each additional experiment is
 
@@ -57,7 +68,7 @@ Recalibrated expected calibration error did not change detectably in any of the 
 
 Question texts, abstracts and patient notes are not redistributed, because they remain under the terms of their original sources. Use the IDs to fetch them from [PubMedQA](https://github.com/pubmedqa/pubmedqa), [BioASQ](http://bioasq.org), [MedMCQA](https://github.com/medmcqa/medmcqa), [PubMed](https://pubmed.ncbi.nlm.nih.gov) and [PMC-Patients](https://github.com/pmc-patients/pmc-patients).
 
-The notebook reads stored model outputs that contain these texts, so the outputs are not included and the notebook does not run from this repository alone. It documents exactly how each number was computed. The individual relevance ratings are not included either; their summary is in `results/`.
+The full model outputs contain these texts, so only the predictions and confidences are released. The notebook needs the full outputs and does not run from this repository alone. It documents how the additional runs were done. The individual relevance ratings are not included either; their summary is in `results/`.
 
 ## Settings
 
